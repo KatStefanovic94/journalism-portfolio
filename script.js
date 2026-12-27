@@ -1,7 +1,7 @@
 const WORK = [
   { m: "tv", real: true, lead: true, role: "produce", note: "Kat secured the exclusive interview with Sandi Harvey.", title: "Mother's heartbreak after accused killer dies before verdict", outlet: "A Current Affair", desc: "Leisl Smith was 23 when she went missing in 2012. For almost ten years her mother, Sandi Harvey, searched for answers, only for the man charged with Leisl's murder to die before a verdict was reached.", date: "2022", dur: "Producer", link: "https://www.youtube.com/watch?v=kkdqNk1nP8c" },
   { m: "tv", real: true, home: false, role: "report", title: "Ukrainian refugees spend their first Christmas in Australia", outlet: "A Current Affair", desc: "", date: "", dur: "Reporter", link: "https://www.youtube.com/watch?v=XWba7ImnOmA" },
-  { m: "tv", real: true, role: "report", title: "Iconic Sydney suburb becoming a ghost town", outlet: "A Current Affair", desc: "Why so many shopfronts in a once-popular Sydney suburb now sit empty, and the local man who believes he can bring businesses back.", date: "Jan 2023", dur: "Reporter", link: "https://www.youtube.com/watch?v=8h7M1-hjSDQ&t=209s" },
+  { m: "tv", real: true, role: "report", title: "Iconic Sydney suburb becoming a ghost town", outlet: "A Current Affair", desc: "", homeDesc: "Why so many shopfronts in a once-popular Sydney suburb now sit empty, and the local man who believes he can bring businesses back.", date: "Jan 2023", dur: "Reporter", link: "https://www.youtube.com/watch?v=8h7M1-hjSDQ&t=209s" },
   { m: "tv", real: true, role: "produce", title: "Following police as they try to catch online predators", outlet: "A Current Affair", desc: "Inside a specialist police team tracking down online predators to protect children.", date: "May 2023", dur: "Producer", link: "https://www.youtube.com/watch?v=TJx0LLp4RYI" },
   { m: "tv", real: true, role: "produce", title: "Welcome development for woman dudded by her own bank", outlet: "A Current Affair", desc: "After the story aired, ANZ agreed to refund the $144,000 in life savings a retired widow lost to a banking scam.", date: "May 2023", dur: "Producer", link: "https://www.youtube.com/watch?v=sUFJr8ke4x0" },
   { m: "tv", real: true, role: "produce", title: "Woman's fight for justice decades after alleged rape", outlet: "A Current Affair", desc: "A Sydney woman's 18-year fight for justice, after she first went to police at the age of 14 to report that she had been raped.", date: "2022", dur: "Producer", link: "https://www.youtube.com/watch?v=uU7ky_pM9R0&t=144s" },
@@ -60,7 +60,7 @@ WORK.filter(w => w.real && w.home !== false).slice(0, 4).forEach(w => {
   el.insertAdjacentHTML("beforeend", `${w.lead ? '<span class="toptag">Top story</span>' : ""}<span class="outlet"></span><h3></h3><p></p>`);
   el.querySelector(".outlet").textContent = (w.outlet || "") + " · " + (ROLE[w.role] || LABEL[w.m]);
   el.querySelector("h3").textContent = w.title;
-  el.querySelector("p").textContent = w.desc + (w.note ? " " + w.note : "");
+  el.querySelector("p").textContent = (w.homeDesc || w.desc) + (w.note ? " " + w.note : "");
   if (watchLabel(w)) {
     const a = document.createElement("a");
     a.href = w.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = watchLabel(w);
