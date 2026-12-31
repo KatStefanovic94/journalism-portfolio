@@ -69,6 +69,10 @@ WORK.filter(w => w.real && w.home !== false).slice(0, 4).forEach(w => {
   features.appendChild(el);
 });
 
+// Portfolio page: showreel under the main heading
+const SHOWREEL = { title: "Katarina Stefanovic showreel", link: "https://www.youtube.com/watch?v=fEFN0HS3H48" };
+document.getElementById("showreel").appendChild(videoEl(SHOWREEL));
+
 // Portfolio page: Reporting / Producing
 const worklist = document.getElementById("worklist");
 const GROUPS = [
