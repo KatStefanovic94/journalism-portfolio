@@ -71,7 +71,21 @@ WORK.filter(w => w.real && w.home !== false).slice(0, 4).forEach(w => {
 
 // Portfolio page: showreel under the main heading
 const SHOWREEL = { title: "Katarina Stefanovic showreel", link: "https://www.youtube.com/watch?v=fEFN0HS3H48" };
-document.getElementById("showreel").appendChild(videoEl(SHOWREEL));
+const reel = videoEl(SHOWREEL);
+document.getElementById("showreel").appendChild(reel);
+// Use the sharpest thumbnail YouTube has; it sends a tiny 120px placeholder when a size is missing
+(function sharpen(sizes) {
+  if (!sizes.length) return;
+  const src = `https://i.ytimg.com/vi/${ytInfo(SHOWREEL.link).id}/${sizes[0]}.jpg`;
+  const test = new Image();
+  const next = () => sharpen(sizes.slice(1));
+  test.onload = () => {
+    const img = reel.querySelector("img");
+    if (test.naturalWidth <= 120) next(); else if (img) img.src = src;
+  };
+  test.onerror = next;
+  test.src = src;
+})(["maxresdefault", "sddefault"]);
 
 // Portfolio page: Reporting / Producing
 const worklist = document.getElementById("worklist");
